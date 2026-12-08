@@ -34,4 +34,4 @@ document.getElementById("sin-worker").addEventListener("click", () => {
 });
 
 // ---------- PARTE B (la escribe usted): CON worker
-// Escriba aquí la PARTE B
+// 
