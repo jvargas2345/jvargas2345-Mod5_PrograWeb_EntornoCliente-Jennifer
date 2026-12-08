@@ -1,5 +1,11 @@
-// horarios.js - Horario de Casa Tomillo (tiene errores) 
- console.log("HORARIO DE ATENCIÓN"); 
- onsole.log("Mar a sáb:\t10:00 a. m. a 7:00 p. m.");//Falta de comillas (" ") 
- console.log("Domingo:\tcerrado");//Tenia la C Mayuscula en el console
- console.log("Lunes:\tcerrado");//Falta de punto y coma ";"
+//  descuento.js - Tiene un error de lógica: encuéntrelo con DevTools
+const monto = 120000; // una compra grande
+let descuento = 0;
+if (monto >= 50000) {
+  // ¿compra mediana?
+  descuento = 5;
+} else if (monto >= 100000) {
+  // ¿compra grande?
+  descuento = 10;
+}
+console.log(`Descuento: ${descuento} %`); // debería ser 10 %
