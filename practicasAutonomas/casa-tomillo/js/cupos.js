@@ -14,6 +14,7 @@ if (cupos === 0) {
 
 //Ternario ?= verdadero := falso
 const disponibles = cupos === 1 ? "Queda un cupo" : "Quedan ${cupos} cupos";
+console.log("Disponibles");
 
 //Switch
 switch (nivel) {
