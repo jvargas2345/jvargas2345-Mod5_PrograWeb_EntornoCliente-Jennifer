@@ -34,4 +34,35 @@ document.getElementById("sin-worker").addEventListener("click", () => {
 });
 
 // ---------- PARTE B (la escribe usted): CON worker
-// 
+// ---------- PARTE B (la escribe usted): CON worker
+document.getElementById("con-worker").addEventListener("click", () => {
+
+  const inicio = Date.now();
+
+  resultado.textContent = "Calculando en el worker...";
+
+  // 1. Crear el worker
+  const trabajador = new Worker("js/calculo.js");
+
+  // 3. Recibir el resultado
+  trabajador.onmessage = (evento) => {
+
+    const ms = Date.now() - inicio;
+
+    resultado.textContent =
+      `CON worker: ${evento.data} primos (${ms} ms)`;
+
+    console.log(resultado.textContent);
+
+    // 4. Cerrar el worker
+    trabajador.terminate();
+  };
+
+  // 2. Enviar datos al worker
+  trabajador.postMessage(Number(limite.value));
+
+  console.log(
+    "La página sigue libre mientras el worker calcula"
+  );
+
+});
