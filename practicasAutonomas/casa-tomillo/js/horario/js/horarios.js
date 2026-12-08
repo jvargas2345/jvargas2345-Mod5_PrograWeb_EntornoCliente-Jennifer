@@ -1,11 +1,18 @@
-//  descuento.js - Tiene un error de lógica: encuéntrelo con DevTools
-const monto = 120000; // una compra grande
-let descuento = 0;
-if (monto >= 50000) {
-  // ¿compra mediana?
-  descuento = 5;
-} else if (monto >= 100000) {
-  // ¿compra grande?
-  descuento = 10;
+//Pedimos primero el dia
+
+try {
+  const dia = prompt("Ingrese el dia que desea saber si esta abierto: ")
+    .trim()
+    .toLowerCase();
+  switch (dia) {
+    case "domingo":
+    case "lunes":
+      console.log("Casa tomillo esta cerrado");
+      break;
+      defaulto: console.log("Horario: Martes a sabado de 8:00 am a 6:00 pm");
+  }
+} catch (error) {
+  console.warn("Ocurrio un error: ", error.message);
+} finally {
+  console.log("Casa tomillo . Barrio Amon");
 }
-console.log(`Descuento: ${descuento} %`); // debería ser 10 %
