@@ -9,7 +9,8 @@ try {
     case "lunes":
       console.log("Casa tomillo esta cerrado");
       break;
-      defaulto: console.log("Horario: Martes a sabado de 8:00 am a 6:00 pm");
+    default:
+      console.log("Horario: Martes a sabado de 8:00 am a 6:00 pm");
   }
 } catch (error) {
   console.warn("Ocurrio un error: ", error.message);
