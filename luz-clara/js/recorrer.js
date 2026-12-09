@@ -1,7 +1,7 @@
 // recorrer.js - Recorrer un vector con for y con for...of
-// const precios = [45000, 75000, 38000]; // tarifas de Luz Clara
+ const precios = [45000, 75000, 38000]; // tarifas de Luz Clara
 let total = 0; // acumulador
-for (let i = 0; i < precios.length; i++) { // índices 0, 1 y 2
+for (let i = 0; i < precios.length; i++) { // índices 0, 1 y 2 ya que se cuenta desde 0
 total += precios[i]; // suma cada precio 
 }
 console.log("Total:", total);
