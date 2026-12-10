@@ -1,0 +1,21 @@
+{
+  "negocio": "Escuela de música Do Re Mi",
+  "clases": [
+    { "codigo": "DM-01", "nombre": "Guitarra inicial", "categoria": "guitarra",
+      "precio": 22000, "disponible": true, "destacado": true },
+    { "codigo": "DM-02", "nombre": "Guitarra eléctrica", "categoria": "guitarra",
+      "precio": 28000, "disponible": true, "destacado": false },
+    { "codigo": "DM-03", "nombre": "Ukelele", "categoria": "guitarra",
+      "precio": 18000, "disponible": false, "destacado": false },
+    { "codigo": "DM-04", "nombre": "Piano inicial", "categoria": "piano",
+      "precio": 26000, "disponible": true, "destacado": false },
+    { "codigo": "DM-05", "nombre": "Piano avanzado", "categoria": "piano",
+      "precio": 34000, "disponible": true, "destacado": false },
+    { "codigo": "DM-06", "nombre": "Teclado para niños", "categoria": "piano",
+      "precio": 20000, "disponible": false, "destacado": false },
+    { "codigo": "DM-07", "nombre": "Canto popular", "categoria": "canto",
+      "precio": 24000, "disponible": true, "destacado": false },
+    { "codigo": "DM-08", "nombre": "Coro juvenil", "categoria": "canto",
+      "precio": 15000, "disponible": true, "destacado": false }
+  ]
+}
