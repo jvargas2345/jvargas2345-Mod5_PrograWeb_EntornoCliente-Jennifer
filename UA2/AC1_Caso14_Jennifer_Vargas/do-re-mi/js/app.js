@@ -28,9 +28,18 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 
 // switch: devuelve el nombre visible de cada categoría
 function nombreCategoria(categoria) {
-  // Pista: switch (categoria) {
-  //   case "guitarra": return "Guitarra"; … default: … }
+  switch (categoria) {
+    case "guitarra":
+      return "Guitarra";
+    case "piano":
+      return "Piano";
+    case "canto":
+      return "Canto";
+    default:
+      return categoria;
+  }
 }
+
 
 // ---------- 1. Catálogo
 function mostrarCatalogo() {
@@ -40,20 +49,71 @@ function mostrarCatalogo() {
   //    crear un <li> con: nombre · categoría · precio
   //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
   //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
+  //    si no, append
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
+
+  const valorFiltro = filtro ? filtro.value : "todos";
+  const elegidos =
+    valorFiltro === "todos"
+      ? catalogo
+      : catalogo.filter((clase) => clase.categoria === valorFiltro);
+
+  const destacado = elegidos.find((clase) => clase.destacado === true);
+
+  listaCatalogo.innerHTML = "";
+
+  for (const clase of elegidos) {
+    const li = document.createElement("li");
+    const catTexto = nombreCategoria(clase.categoria);
+    const sufijoAgotado = clase.disponible ? "" : " (agotado)";
+    li.textContent = `${clase.nombre} · ${catTexto} · ${colones(clase.precio)}${sufijoAgotado}`;
+
+    if (!clase.disponible) {
+      li.classList.add("agotado");
+    }
+
+    if (destacado && clase.codigo === destacado.codigo) {
+      li.classList.add("destacado");
+      const marca = document.createElement("span");
+      marca.textContent = " ★ Recomendado";
+      li.appendChild(marca);
+      listaCatalogo.prepend(li);
+    } else {
+      listaCatalogo.append(li);
+    }
+  }
+
+  const disponibles = elegidos.filter((clase) => clase.disponible);
+  const suma = disponibles.reduce((acc, clase) => acc + clase.precio, 0);
+  const promedio =
+    disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`;
 }
 
+
+
+
 function llenarSelect() {
-  // Por cada disponible: crear <option> con value = codigo
-  // y texto = nombre (precio)
+  selItem.innerHTML = "";
+  const disponibles = catalogo.filter((clase) => clase.disponible);
+
+  for (const clase of disponibles) {
+    const option = document.createElement("option");
+    option.value = clase.codigo;
+    option.textContent = `${clase.nombre} (${colones(clase.precio)})`;
+    selItem.append(option);
+  }
+
 }
 
 // ---------- 2. Formulario
 function registroDelFormulario() {
-  // Buscar el item elegido con find (codigo === selItem.value)
-  // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  const item = catalogo.find((clase) => clase.codigo === selItem.value) || catalogo[0];
+  const nombreLimpio = cliente.value.trim();
+  const cantNum = Number(cantidad.value);
+  return new Registro(nombreLimpio, item, cantNum, extra.checked);
 }
 
 function revisarFormulario() {
@@ -61,10 +121,35 @@ function revisarFormulario() {
   // classList.toggle("error", …) en el nombre si escribió algo muy corto
   // enviar.disabled = … (apagado si algo no está bien)
   // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
+
+  const nombreLimpio = cliente.value.trim();
+  const nombreOk = nombreLimpio.length >= 3;
+  const cantidadOk = Number(cantidad.value) >= 1;
+
+  const mostrarErrorNombre = nombreLimpio.length > 0 && !nombreOk;
+  cliente.classList.toggle("error", mostrarErrorNombre);
+
+  enviar.disabled = !(nombreOk && cantidadOk);
+
+  if (catalogo.length > 0 && selItem.value) {
+    const regTemp = registroDelFormulario();
+    estimado.textContent = `Total estimado: ${colones(regTemp.total())}`;
+  } else {
+    estimado.textContent = `Total estimado: ${colones(0)}`;
+  }
 }
+
 
 // Pista: addEventListener "input" en cliente y cantidad;
 // "change" en item, extra y filtro
+
+cliente.addEventListener("input", revisarFormulario);
+cantidad.addEventListener("input", revisarFormulario);
+extra.addEventListener("change", revisarFormulario);
+selItem.addEventListener("change", revisarFormulario);
+filtro.addEventListener("change", revisarFormulario);
+
+
 
 // ---------- 3. Historial
 function mostrarRegistros() {
